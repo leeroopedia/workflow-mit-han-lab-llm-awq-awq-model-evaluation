@@ -1,0 +1,14 @@
+# Core
+torch>=2.0.0
+transformers>=4.34.0
+accelerate>=0.20.0
+datasets>=2.14.0
+
+# Evaluation
+lm-eval==0.3.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Config (optional, for reading YAML configs)
+pyyaml>=6.0

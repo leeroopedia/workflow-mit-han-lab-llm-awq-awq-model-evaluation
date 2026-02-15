@@ -1,0 +1,38 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# AWQ Model Evaluation — Default Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+# This file documents the default parameters.  The evaluation script reads
+# its settings from CLI flags; this YAML is provided as a reference.
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Model settings
+model:
+  model_path: null          # (required) HuggingFace model id or local path
+  dtype: "float16"          # float16 | bfloat16
+
+# Quantization settings
+quantization:
+  w_bit: 4                  # Quantization bit-width (4 is standard AWQ)
+  q_group_size: 128         # Group quantization size
+  zero_point: true          # Asymmetric quantization
+  q_backend: "fake"         # "fake" = pseudo-quantization, "real" = packed INT4
+
+# AWQ / checkpoint loading
+loading:
+  load_awq: null            # Path to AWQ search results (.pt)
+  load_quant: null          # Path to pre-quantized checkpoint (.pt)
+
+# Evaluation settings
+evaluation:
+  tasks: "wikitext"         # "wikitext" or comma-separated lm-eval tasks
+  batch_size: 1
+  num_fewshot: 0
+  seq_len: 2048             # Sequence length for WikiText-2 evaluation
+
+# Output
+output:
+  output_path: null         # Path to save results as JSON
+
+# Memory management (per-device budget)
+# Example: {"0": "10GiB", "cpu": "30GiB"}
+max_memory: {}
